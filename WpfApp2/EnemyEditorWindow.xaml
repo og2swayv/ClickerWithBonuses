@@ -1,0 +1,136 @@
+﻿<Window x:Class="WpfApp2.EnemyEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="Редактор противников"
+        Height="760"
+        Width="1280">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="360"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+            <StackPanel>
+                <TextBlock Text="Список противников"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="0 0 0 15"/>
+
+                <ListBox Name="EnemiesListBox"
+                         Height="520"
+                         Margin="0 0 0 15"
+                         SelectionChanged="EnemiesListBox_SelectionChanged"/>
+
+                <Button Name="SaveJsonButton"
+                        Content="Сохранить JSON"
+                        Height="35"
+                        Margin="0 5 0 5"
+                        Click="SaveJsonButton_Click"/>
+
+                <Button Name="LoadJsonButton"
+                        Content="Загрузить JSON"
+                        Height="35"
+                        Margin="0 5 0 5"
+                        Click="LoadJsonButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Параметры противника"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="0 0 0 10"/>
+
+                    <Image Name="MainEnemyIcon"
+                           Width="120"
+                           Height="120"
+                           Stretch="Uniform"
+                           Margin="0 0 0 10"/>
+
+                    <TextBlock Text="Название иконки:"/>
+                    <Label Name="SelectedIconLabel"
+                           Content="Не выбрана"
+                           Margin="0 5 0 10"/>
+
+                    <TextBlock Text="Тип противника:"/>
+                    <ComboBox Name="EnemyTypeComboBox"
+                              Margin="0 5 0 10"
+                              SelectedIndex="0"
+                              SelectionChanged="EnemyTypeComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Обычный"/>
+                        <ComboBoxItem Content="Бронированный"/>
+                        <ComboBoxItem Content="Укорачивающийся"/>
+                        <ComboBoxItem Content="Лечащийся"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Название противника:"/>
+                    <TextBox Name="NameTextBox" Margin="0 5 0 10"/>
+
+                    <TextBlock Text="Базовое здоровье:"/>
+                    <TextBox Name="BaseLifeTextBox" Margin="0 5 0 10"/>
+
+                    <TextBlock Text="Модификатор здоровья:"/>
+                    <TextBox Name="LifeModifierTextBox" Margin="0 5 0 10"/>
+
+                    <TextBlock Text="Базовое золото:"/>
+                    <TextBox Name="BaseGoldTextBox" Margin="0 5 0 10"/>
+
+                    <TextBlock Text="Модификатор золота:"/>
+                    <TextBox Name="GoldModifierTextBox" Margin="0 5 0 10"/>
+
+                    <TextBlock Text="Шанс появления:"/>
+                    <TextBox Name="SpawnChanceTextBox" Margin="0 5 0 10"/>
+
+                    <TextBlock Name="ExtraParam1Label" Text="Доп. параметр 1:"/>
+                    <TextBox Name="ExtraParam1TextBox" Margin="0 5 0 10"/>
+
+                    <TextBlock Name="ExtraParam2Label" Text="Доп. параметр 2:"/>
+                    <TextBox Name="ExtraParam2TextBox" Margin="0 5 0 15"/>
+
+                    <Button Name="AddEnemyButton"
+                            Content="Добавить"
+                            Height="35"
+                            Margin="0 5 0 5"
+                            Click="AddEnemyButton_Click"/>
+
+                    <Button Name="DeleteEnemyButton"
+                            Content="Удалить"
+                            Height="35"
+                            Margin="0 5 0 5"
+                            Click="DeleteEnemyButton_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+            <StackPanel>
+                <TextBlock Text="Иконки"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="0 0 0 15"/>
+
+                <Button Name="LoadIconsFolderButton"
+                        Content="Загрузить иконки"
+                        Height="35"
+                        Margin="0 0 0 10"
+                        Click="LoadIconsFolderButton_Click"/>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Height="620">
+                    <ListBox Width="420"
+                             Margin="10 20"
+                             Name="IconsListBox"
+                             SelectionChanged="IconsListBox_SelectionChanged"/>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

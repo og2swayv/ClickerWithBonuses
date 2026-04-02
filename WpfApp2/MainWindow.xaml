@@ -1,0 +1,260 @@
+﻿<Window x:Class="WpfApp2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="Кликер противников"
+        Height="820"
+        Width="1280"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="330"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель -->
+        <Border Grid.Column="0"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Игрок"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0 0 0 18"/>
+
+                    <TextBlock Text="Золото:" FontWeight="Bold"/>
+                    <TextBlock Name="GoldTextBlock"
+                               Text="0"
+                               FontSize="16"
+                               Margin="0 0 0 12"/>
+
+                    <TextBlock Text="Урон:" FontWeight="Bold"/>
+                    <TextBlock Name="DamageTextBlock"
+                               Text="1"
+                               FontSize="16"
+                               Margin="0 0 0 12"/>
+
+                    <TextBlock Text="Уровень:" FontWeight="Bold"/>
+                    <TextBlock Name="LevelTextBlock"
+                               Text="1"
+                               FontSize="16"
+                               Margin="0 0 0 12"/>
+
+                    <TextBlock Text="Стоимость улучшения урона:" FontWeight="Bold"/>
+                    <TextBlock Name="UpgradeCostTextBlock"
+                               Text="10"
+                               FontSize="16"
+                               Margin="0 0 0 12"/>
+
+                    <TextBlock Text="Стоимость улучшения перезарядки:" FontWeight="Bold"/>
+                    <TextBlock Name="CooldownUpgradeCostTextBlock"
+                               Text="20"
+                               FontSize="16"
+                               Margin="0 0 0 12"/>
+
+                    <TextBlock Text="Очки:" FontWeight="Bold"/>
+                    <TextBlock Name="PointsTextBlock"
+                               Text="0"
+                               FontSize="16"
+                               Margin="0 0 0 20"/>
+
+                    <Button Name="UpgradeButton"
+                            Content="Улучшить урон"
+                            Height="42"
+                            Margin="0 0 0 10"
+                            Click="UpgradeButton_Click"/>
+
+                    <Button Name="UpgradeCooldownButton"
+                            Content="Улучшить перезарядку"
+                            Height="42"
+                            Margin="0 0 0 10"
+                            Click="UpgradeCooldownButton_Click"/>
+
+                    <Button Name="OpenEditorButton"
+                            Content="Открыть редактор"
+                            Height="42"
+                            Margin="0 0 0 10"
+                            Click="OpenEditorButton_Click"/>
+
+                    <Button Name="ReloadTemplatesButton"
+                            Content="Перезагрузить игру"
+                            Height="42"
+                            Margin="0 0 0 20"
+                            Click="ReloadTemplatesButton_Click"/>
+
+                    <TextBlock Text="Журнал событий"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="0 0 0 10"/>
+
+                    <ListBox Name="MessageLogListBox"
+                             Height="320"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Центральная панель -->
+        <Border Grid.Column="1"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="240"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Текущий противник"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0 0 0 15"/>
+
+                <TextBlock Grid.Row="1"
+                           Name="EnemyNameTextBlock"
+                           Text="Нет противника"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0 0 0 10"/>
+
+                <Button Grid.Row="2"
+                        Name="AttackButton"
+                        Width="240"
+                        Height="240"
+                        Click="AttackButton_Click"
+                        HorizontalAlignment="Center"
+                        Margin="0 0 0 20">
+                    <Image Name="EnemyImage"
+                           Stretch="Uniform"/>
+                </Button>
+
+                <StackPanel Grid.Row="4"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0 0 0 8">
+                    <TextBlock Text="Жизни: "
+                               FontWeight="Bold"
+                               FontSize="16"/>
+                    <TextBlock Name="EnemyLifeTextBlock"
+                               Text="0"
+                               FontSize="16"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="5"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0 0 0 8">
+                    <TextBlock Text="Награда: "
+                               FontWeight="Bold"
+                               FontSize="16"/>
+                    <TextBlock Name="EnemyRewardTextBlock"
+                               Text="0"
+                               FontSize="16"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="6"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0 0 0 15">
+                    <TextBlock Text="Волна: "
+                               FontWeight="Bold"
+                               FontSize="16"/>
+                    <TextBlock Name="WaveTextBlock"
+                               Text="1"
+                               FontSize="16"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="7"
+                           Name="StatusTextBlock"
+                           Text="Нажмите на иконку противника"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Top"
+                           Width="420"
+                           FontSize="15"
+                           Margin="0 5 0 0"/>
+            </Grid>
+        </Border>
+
+        <!-- Правая панель -->
+        <Border Grid.Column="2"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Поле бонусных сфер"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0 0 0 12"/>
+
+                    <Canvas Name="GameCanvas"
+                            Width="290"
+                            Height="260"
+                            Background="LightGray"
+                            Margin="0 0 0 20"/>
+
+                    <TextBlock Text="Справка"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0 0 0 15"/>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0 0 0 10">
+                        Игра использует шаблоны противников из файла enemies.json.
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0 0 0 10">
+                        Для изменения шаблонов нажмите кнопку «Открыть редактор».
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0 0 0 10">
+                        После сохранения в редакторе нажмите «Перезагрузить игру».
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0 0 0 10">
+                        Нажатие на иконку противника наносит ему урон.
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0 0 0 10">
+                        Между атаками действует перезарядка.
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0 0 0 10">
+                        На поле справа появляются бонусные сферы с разными эффектами.
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0 0 0 10">
+                        Возможные эффекты: очки, золото, увеличение урона, уменьшение перезарядки, увеличение времени жизни сфер, уменьшение времени появления новых сфер.
+                    </TextBlock>
+
+                    <TextBlock TextWrapping="Wrap">
+                        Сферы исчезают через некоторое время, если не нажать на них.
+                    </TextBlock>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
